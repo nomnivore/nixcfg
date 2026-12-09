@@ -19,5 +19,6 @@ in
 pkgs.writeShellScriptBin "nx-update" ''
   cd ~/${vars.flakePath}
   git pull
+  command -v nx-ext-sync >/dev/null && nx-ext-sync
   ${switchCmd}
 ''
