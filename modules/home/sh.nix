@@ -42,6 +42,16 @@
 
       initContent = lib.mkOrder 550 ''
         zstyle ':completion:*' menu select
+        fix-zsh-history() {
+          local f="$HOME/.config/zsh/.zsh_history"
+          unset HISTFILE
+          cp "$f" "$f.bad" \
+            && strings -eS "$f.bad" | awk '!/^:/ || /^: [0-9]+:[0-9]+;/' > "$f.new" \
+            && mv "$f.new" "$f" \
+            && echo "fixed: $(wc -l < "$f.bad") -> $(wc -l < "$f") lines (backup at $f.bad)" \
+            && exec zsh
+        }
+
       '';
     };
 
